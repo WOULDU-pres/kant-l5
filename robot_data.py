@@ -9,7 +9,7 @@ class Vector2:
         return Vector2(self.x + other.x, self.y + other.y)
 
     def __sub__(self, other: "Vector2") -> "Vector2":
-        return Vector2(0.0, 0.0)  # TODO: 뺄셈
+        return Vector2(self.x - other.x, self.y - other.y)
 
     def __abs__(self) -> float:
         return math.hypot(self.x, self.y)
@@ -20,7 +20,8 @@ class Vector2:
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, Vector2):
             return NotImplemented
-        return False  # TODO: 동등 비교
+        # TODO 1: 셀 25처럼 self와 other의 x끼리, y끼리 ==로 비교하고 두 식을 and로 잇는다.
+        return False
 
 class SensorBuffer:
     def __init__(self, size: int) -> None:
@@ -31,14 +32,18 @@ class SensorBuffer:
 
     def push(self, value: float) -> None:
         self._values.append(value)
-        pass  # TODO: 최대 길이 유지
+        if len(self._values) > self._size:
+            self._values.pop(0)
 
     @property
     def mean(self) -> float:
-        return 0.0  # TODO: 빈 버퍼와 평균
+        if not self._values:
+            return 0.0
+        # TODO 2: 셀 10처럼 self._values의 합을 개수로 나눈다. return 뒤의 0.0을 그 식으로 바꾼다.
+        return 0.0
 
     def __len__(self) -> int:
-        return 0  # TODO: 길이
+        return len(self._values)
 
 @dataclass
 class RobotState:

@@ -6,21 +6,25 @@ logger = logging.getLogger(__name__)
 
 def find_target(marks, tag):
     for mark in marks:
-        if False:  # TODO: ID와 종류 비교
+        # TODO 1: 셀 14처럼 mark의 "id"와 tag가 같은지 비교한다. False를 그 식으로 바꾼다.
+        if mark["kind"] == "rack_tag" and False:
             return mark
     return None
 
 def inspect_target(bot, target, seen, *, deadline=None):
     """정지 상태, 지도에서 지정한 선반 방향에 맞춘 후 실제 표식을 확인한다."""
     tag = target["tag"]
-    if False:  # TODO: 이미 검사했는지 확인
+    if tag in seen:
         return False
     face_before_deadline(bot, target["heading"], deadline if deadline is not None else bot.time + 25)
     mark = find_target(bot.camera.read(), tag)
-    if mark is None:  # TODO: 거리와 bearing 조건 추가
+    if mark is None or not 0.5 <= mark["distance"] <= 0.8 or abs(mark["bearing"]) > 15:
         return False
     bot.stop()
-    pass  # TODO: 검사 기록, print와 INFO 로그
+    # TODO 2: 셀 14처럼 add로 방금 검사한 tag를 집합 seen에 넣는다. pass를 바꾼다.
+    pass
+    print(f"INSPECT {tag}")
+    logger.info("INSPECT %s", tag)
     return True
 
 def solve(device, task):

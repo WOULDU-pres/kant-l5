@@ -8,7 +8,7 @@ class WheelMotor:
 
     @staticmethod
     def validate(speed):
-        if False:  # TODO: 유한성 및 속도 범위 검사
+        if not math.isfinite(speed) or abs(speed) > 0.22:
             raise ValueError("속도는 -0.22~0.22 m/s의 유한한 값이어야 합니다.")
 
     def set_speed(self, speed):
@@ -27,17 +27,22 @@ class RobotController:
 
     def set_wheels(self, left, right):
         # 두 값 모두 검사한 뒤에 장치에 명령을 보낸다.
-        # TODO: 두 값 검증 후 각 모터에 전달
+        WheelMotor.validate(left)
+        WheelMotor.validate(right)
         self.left.set_speed(left)
+        # TODO 1: 셀 13처럼 오른쪽 바퀴에도 속도를 준다. self.right의 set_speed에 right를 넣는다.
+        pass
 
     def drive(self, left, right, duration):
         return drive(self._bot, left, right, duration)
 
     def forward(self, distance, speed=0.12, timeout=25.0):
-        return 0.0  # TODO: 기존 이동 함수 호출
+        return forward(self._bot, distance, speed, timeout)
 
     def turn(self, angle, speed=0.08, timeout=25.0):
-        return 0.0  # TODO: 기존 회전 함수 호출
+        # TODO 2: 셀 15처럼 turn에 self._bot, angle, speed, timeout을 차례로 넣고 결과를 turned에 담는다.
+        turned = 0.0
+        return turned
 
     def stop(self):
         self._bot.stop()
@@ -52,4 +57,6 @@ class RobotController:
                 readings.append(self.lidar.read())
             return readings
         finally:
-            pass  # TODO: 정지 및 감속
+            self.stop()
+            # TODO 3: 셀 13처럼 self._bot의 wait를 호출해 1.0초 동안 감속한다.
+            pass

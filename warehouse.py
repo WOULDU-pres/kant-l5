@@ -16,9 +16,11 @@ def plan_path(edges, start, goal, blocked):
         if node == goal:
             return path
         for neighbor in edges[node]:
-            if False:  # TODO: 방문/폐쇄 간선 검사
+            if neighbor in visited or edge_key(node, neighbor) in blocked:
                 continue
-            pass  # TODO: 방문 등록 및 다음 후보 추가
+            visited.add(neighbor)
+            # TODO 1: 셀 13처럼 path에 [neighbor]를 이어 붙인 새 경로를 queue에 append한다.
+            pass
     return None
 
 def travel(bot, task, start, goal, blocked, deadline):
@@ -33,7 +35,8 @@ def save_result(output_dir, result):
     path = Path(output_dir) / "inventory.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8") as file:
-        pass  # TODO: 결과 JSON 쓰기
+        # TODO 2: 셀 10처럼 저장할 사전을 json.dump의 첫 자리에 넣는다. 이 함수가 받은 사전은 result다.
+        json.dump(None, file, ensure_ascii=False, indent=2, allow_nan=False)
 
 def solve(device, task):
     bot = device
@@ -50,7 +53,7 @@ def solve(device, task):
             current = target["node"]
             if not inspect_target(bot, target, seen, deadline=deadline):
                 raise RuntimeError("선반 검사 실패")
-            pass  # TODO: 검사 성공 순서 기록
+            inspected.append(target["tag"])
         dock = task["dock"]
         routes.append(travel(bot, task, current, dock["node"], blocked, deadline))
         # dock.x/y는 접근 가능한 도크 정차 위치이다.

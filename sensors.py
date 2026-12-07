@@ -23,7 +23,9 @@ class Lidar(Sensor):
 
     def read(self):
         self._require_connected()
-        return None  # TODO: 이 장치의 read() 결과 반환
+        # TODO 1: 셀 14의 self.probe처럼 self.device의 read()를 호출해 value에 담는다.
+        value = None
+        return value
 
 class Imu(Sensor):
     def __init__(self, name, port, device):
@@ -32,8 +34,15 @@ class Imu(Sensor):
 
     def read(self):
         self._require_connected()
-        return None  # TODO: 이 장치의 read() 결과 반환
+        return self.device.read()
 
 class Ultrasonic(Sensor):
-    # TODO: 생성자, super(), distance 속성, read() 구현
-    pass
+    """실제 장치 없이 고정 거리를 반환하는 테스트 객체."""
+    def __init__(self, name, port, distance):
+        super().__init__(name, port)
+        # TODO 2: 셀 5에서 name을 보관한 것처럼 매개변수 distance를 self.distance에 넣는다.
+        self.distance = None
+
+    def read(self):
+        self._require_connected()
+        return self.distance

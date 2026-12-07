@@ -21,8 +21,8 @@ def drive(bot, left, right, duration):
             or not math.isclose(duration / DT, round(duration / DT), abs_tol=1e-8)):
         raise ValueError("duration은 양의 0.1초 배수여야 합니다.")
     try:
-        bot.left_motor.set_speed(0.0)  # TODO 1: 왼쪽 명령
-        bot.right_motor.set_speed(0.0)  # TODO 1: 오른쪽 명령
+        bot.left_motor.set_speed(left)
+        bot.right_motor.set_speed(right)
         bot.wait(duration)
     finally:
         bot.stop()
@@ -38,13 +38,13 @@ def forward(bot, distance, speed=0.12, timeout=25.0):
         for step in range(max_steps + 1):
             x, y, _ = bot.odometry
             travelled = math.hypot(x - x0, y - y0)
-            remaining = distance  # TODO 2: 이미 이동한 양 빼기
+            remaining = distance - travelled
             if remaining <= DIST_TOL:
                 return travelled
             if step == max_steps:
                 raise TimeoutError("전진 목표에 시간 내 도달하지 못했습니다.")
             step_speed = min(speed, remaining / DT)
-            bot.drive_wheels(0.0, 0.0, duration=DT)  # TODO 3: 전진 바퀴 속도
+            bot.drive_wheels(step_speed, step_speed, duration=DT)
     finally:
         bot.stop()
 
@@ -58,7 +58,7 @@ def turn(bot, angle, speed=0.08, timeout=25.0):
     try:
         for step in range(max_steps + 1):
             _, _, current = bot.odometry
-            total += 0.0  # TODO 4: 직전 heading에서 달라진 각도 누적
+            total += angle_delta_deg(current, previous)
             previous = current
             remaining = angle - total
             if abs(remaining) <= ANGLE_TOL:
@@ -67,6 +67,6 @@ def turn(bot, angle, speed=0.08, timeout=25.0):
                 raise TimeoutError("회전 목표에 시간 내 도달하지 못했습니다.")
             wheel_speed = min(speed, math.radians(abs(remaining)) * bot.wheel_separation / (2 * DT))
             direction = 1 if remaining > 0 else -1
-            bot.drive_wheels(0.0, 0.0, duration=DT)  # TODO 5: 회전 방향 반영
+            bot.drive_wheels(-direction * wheel_speed, direction * wheel_speed, duration=DT)
     finally:
         bot.stop()
