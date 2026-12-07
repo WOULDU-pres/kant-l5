@@ -34,7 +34,7 @@ code .
 | `from kantlab import lab` | lab 함수 불러오기 |
 | `lab.start("5")` | 처음 한 번 실행하고 VS Code 위쪽 입력 칸에 채점용 이름을 넣습니다 |
 | `lab.show("M02")` | 문제 카드와 공개 세계를 띄웁니다 |
-| `lab.check("M02", solve)` | 공개 세계와 숨은 세계에서 답을 판정하고 결과를 강사 화면으로 보냅니다 |
+| `lab.check("M02", solve)` | 공개 세계와 숨은 세계에서 답을 판정합니다 |
 
 ## 문제
 
